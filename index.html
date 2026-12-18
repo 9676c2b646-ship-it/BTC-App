@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Aktueller Bitcoin-Kurs in USD, Crypto Fear & Greed Index und die Kurse von vor genau 50, 100, 200, 300, 400 und 500 Tagen. Aktualisiert sich automatisch." />
+    <meta name="description" content="Current Bitcoin price in USD, Crypto Fear & Greed Index, and the prices from exactly 50, 100, 200, 300, 400 and 500 days ago. Updates automatically." />
     <link rel="icon" href="data:," />
-    <title>BTC-Kurs in USD & Fear & Greed Index</title>
+    <title>BTC Price in USD & Fear & Greed Index</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -226,15 +226,15 @@
             <div class="brand-sub" id="sourceText">BTC / USD · Coinbase</div>
           </div>
         </div>
-        <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Kurs jetzt aktualisieren">
-          <span class="spin" aria-hidden="true">↻</span> <span id="refreshLabel">Aktualisieren</span>
+        <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh price now">
+          <span class="spin" aria-hidden="true">↻</span> <span id="refreshLabel">Refresh</span>
         </button>
       </div>
 
-      <section class="hero" aria-label="Aktueller Bitcoin-Kurs">
+      <section class="hero" aria-label="Current Bitcoin price">
         <div class="price-label">
           <span class="live-dot" aria-hidden="true"></span>
-          <span>Aktueller Kurs <span id="standText"></span><span id="nextText"></span></span>
+          <span>Current price <span id="standText"></span><span id="nextText"></span></span>
         </div>
         <div class="price num" id="price">–</div>
         <div class="price-meta" id="priceMeta"></div>
@@ -251,25 +251,25 @@
         </div>
       </section>
 
-      <section class="card glance" aria-label="Auf einen Blick">
-        <h2 class="num">Auf einen Blick</h2>
-        <p class="note">Echte Intraday-Hochs und -Tiefs der Tageskerzen – keine Tagesschlusskurse.</p>
+      <section class="card glance" aria-label="At a glance">
+        <h2 class="num">At a glance</h2>
+        <p class="note">True intraday highs and lows from the daily candles – not daily closing prices.</p>
         <dl>
-          <div class="row"><dt>Tiefster Kurs (500 Tage)</dt><dd class="num" id="gLow">–</dd></div>
-          <div class="row"><dt>Höchster Kurs (500 Tage)</dt><dd class="num" id="gHigh">–</dd></div>
-          <div class="row"><dt>Abstand zum Top</dt><dd class="num" id="gFromHigh">–</dd></div>
-          <div class="row"><dt>Abstand zum Tief</dt><dd class="num" id="gFromLow">–</dd></div>
+          <div class="row"><dt>Lowest price (500 days)</dt><dd class="num" id="gLow">–</dd></div>
+          <div class="row"><dt>Highest price (500 days)</dt><dd class="num" id="gHigh">–</dd></div>
+          <div class="row"><dt>Distance from the top</dt><dd class="num" id="gFromHigh">–</dd></div>
+          <div class="row"><dt>Distance from the low</dt><dd class="num" id="gFromLow">–</dd></div>
         </dl>
       </section>
 
-      <section class="card chart-card" aria-label="Kursverlauf und Fear and Greed Index">
+      <section class="card chart-card" aria-label="Price chart and Fear and Greed Index">
         <div class="chart-head">
-          <h2 class="num">Kursverlauf · 500 Tage</h2>
-          <span class="hint">Punkte = Vergleichstage unten antippen</span>
+          <h2 class="num">Price chart · 500 days</h2>
+          <span class="hint">Dots = tap the comparison days below</span>
         </div>
         <div class="legend">
-          <span><span class="swatch" style="background:var(--accent)"></span>BTC-Kurs (links)</span>
-          <span><span class="swatch" style="background:var(--fng)"></span>Fear &amp; Greed Index (rechts, 0–100)</span>
+          <span><span class="swatch" style="background:var(--accent)"></span>BTC price (left)</span>
+          <span><span class="swatch" style="background:var(--fng)"></span>Fear &amp; Greed Index (right, 0–100)</span>
         </div>
         <div class="chart-box" id="chartBox">
           <div class="tooltip" id="tooltip"></div>
@@ -277,19 +277,19 @@
         <div class="extremes" id="extremes"></div>
       </section>
 
-      <section class="back" aria-label="Historische Kurse und Stimmungsindex">
-        <h2 class="num">Der Kurs im Rückblick</h2>
-        <p class="intro">Schlusskurs (UTC) von vor genau so vielen Tagen, wie viel sich seitdem getan hat – und der Fear &amp; Greed Index von damals.</p>
+      <section class="back" aria-label="Historical prices and sentiment index">
+        <h2 class="num">The price in hindsight</h2>
+        <p class="intro">Closing price (UTC) from exactly that many days ago, how much has changed since then – and the Fear &amp; Greed Index from back then.</p>
         <div class="cards" id="cards"></div>
       </section>
 
       <footer>
-        Quellen: <a href="https://www.coinbase.com" target="_blank" rel="noopener">Coinbase</a>, <a href="https://www.kraken.com" target="_blank" rel="noopener">Kraken</a> (BTC-USD) bzw. als Notfall <a href="https://www.binance.com" target="_blank" rel="noopener">Binance</a> (BTC/USDT) und
+        Sources: <a href="https://www.coinbase.com" target="_blank" rel="noopener">Coinbase</a>, <a href="https://www.kraken.com" target="_blank" rel="noopener">Kraken</a> (BTC-USD) or, as a fallback, <a href="https://www.binance.com" target="_blank" rel="noopener">Binance</a> (BTC/USDT) und
         <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a>
-        (Crypto Fear &amp; Greed Index, 0 = extreme Angst, 100 = extreme Gier).
-        Vergangene Kurse in den Karten und die Kurslinie sind die Schlusskurse des jeweiligen Tages (UTC).
-        Alle Hoch- und Tief-Angaben – unter „Auf einen Blick“, die Hoch-/Tief-Markierungen im Chart und Tageshoch/-tief im Chart-Tooltip – sind dagegen die echten Intraday-Werte (High/Low der Tageskerzen), nicht die Tagesschlusskurse.
-        Der Kurs aktualisiert sich automatisch alle 20 Sekunden, Chart und Karten jede Minute, solange die Seite geöffnet ist.
+        (Crypto Fear &amp; Greed Index, 0 = extreme fear, 100 = extreme greed).
+        Past prices in the cards and the price line are the closing prices of the respective day (UTC).
+        All high and low figures – under “At a glance”, the high/low markers in the chart, and the day high/low in the chart tooltip – are the true intraday values (high/low of the daily candles), not the daily closing prices.
+        The price updates automatically every 20 seconds, and the chart and cards every minute, while the page is open.
       </footer>
     </main>
 
@@ -331,13 +331,13 @@
         selectedDays: null
       };
 
-      var usd = new Intl.NumberFormat("de-DE", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      var usd0 = new Intl.NumberFormat("de-DE", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-      var pctFmt = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" });
-      var dateFmt = new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-      var dateShortFmt = new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
-      var monthFmt = new Intl.DateTimeFormat("de-DE", { month: "short", year: "2-digit", timeZone: "UTC" });
-      var timeFmt = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      var usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      var usd0 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+      var pctFmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: "exceptZero" });
+      var dateFmt = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+      var dateShortFmt = new Intl.DateTimeFormat("en-US", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
+      var monthFmt = new Intl.DateTimeFormat("en-US", { month: "short", year: "2-digit", timeZone: "UTC" });
+      var timeFmt = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
       function $(id) { return document.getElementById(id); }
       function secondsUntil(t) { return Math.max(0, Math.ceil((t - Date.now()) / 1000)); }
@@ -346,11 +346,11 @@
 
       /* ---------- Fear & Greed: Einstufung & Farbe ---------- */
       function fngLabel(v) {
-        if (v <= 24) return "Extreme Angst";
-        if (v <= 44) return "Angst";
+        if (v <= 24) return "Extreme Fear";
+        if (v <= 44) return "Fear";
         if (v <= 55) return "Neutral";
-        if (v <= 74) return "Gier";
-        return "Extreme Gier";
+        if (v <= 74) return "Greed";
+        return "Extreme Greed";
       }
       function fngColor(v) {
         if (v <= 24) return "var(--down)";
@@ -365,7 +365,7 @@
           '<div class="fng-bar' + (tall ? " tall" : "") + '">' +
             '<span class="fng-marker" style="left:' + pct + '%;border:3px solid ' + fngColor(value) + '"></span>' +
           '</div>' +
-          '<div class="fng-scale"><span>0 · Extreme Angst</span><span>100 · Extreme Gier</span></div>' +
+          '<div class="fng-scale"><span>0 · Extreme Fear</span><span>100 · Extreme Greed</span></div>' +
         '</div>';
       }
       function fngAtTime(t) {
@@ -425,17 +425,17 @@
         var price = state.price;
         $("price").textContent = usd.format(price);
         $("sourceText").textContent = "BTC / USD · " + state.source;
-        $("standText").textContent = "· Stand " + timeFmt.format(state.asOf) + " Uhr";
+        $("standText").textContent = "· as of " + timeFmt.format(state.asOf);
 
         var meta = "";
         var yesterday = candleDaysAgo(1);
         if (yesterday) {
           var dPct = (price - yesterday.close) / yesterday.close * 100;
           meta += changePillHtml(dPct, price - yesterday.close) +
-            '<span class="note">seit gestern (Schlusskurs)</span>';
+            '<span class="note">since yesterday (close)</span>';
         }
         if (state.todayLow != null && state.todayHigh != null) {
-          meta += '<span class="note">Heute (Intraday): <span class="num">' +
+          meta += '<span class="note">Today (intraday): <span class="num">' +
             esc(usd0.format(Math.min(state.todayLow, price))) + ' – ' +
             esc(usd0.format(Math.max(state.todayHigh, price))) + '</span></span>';
         }
@@ -443,10 +443,10 @@
 
         var stale = $("staleBox");
         if (state.failed) {
-          stale.textContent = "Live-Aktualisierung fehlgeschlagen" +
+          stale.textContent = "Live update failed" +
             (state.lastError ? " (" + state.lastError + ")" : "") +
-            ". Gezeigt wird der letzte bekannte Stand von " + timeFmt.format(state.asOf) +
-            " Uhr. Nächster Versuch in " + secondsUntil(state.nextPriceAt) + " s.";
+            ". Showing the last known price from " + timeFmt.format(state.asOf) +
+            ". Next attempt in " + secondsUntil(state.nextPriceAt) + " s.";
           stale.classList.add("show");
         } else {
           stale.classList.remove("show");
@@ -456,13 +456,13 @@
         var cur = currentFng();
         if (cur) {
           $("fngLabel").innerHTML = "Fear &amp; Greed Index · " + esc(dateShortFmt.format(new Date(cur.t))) +
-            (state.fngFailed ? " · Aktualisierung fehlgeschlagen" : "");
+            (state.fngFailed ? " · update failed" : "");
           $("fngValueRow").innerHTML =
             '<span class="fng-value" style="color:' + fngColor(cur.value) + '">' + cur.value + '</span>' +
             '<span class="fng-class">' + esc(fngLabel(cur.value)) + '</span>';
           $("fngBarWrap").innerHTML = fngBarHtml(cur.value, true);
         } else {
-          $("fngValueRow").innerHTML = '<span class="fng-class">Gerade nicht verfügbar</span>';
+          $("fngValueRow").innerHTML = '<span class="fng-class">Currently unavailable</span>';
           $("fngBarWrap").innerHTML = "";
         }
 
@@ -471,9 +471,9 @@
         var range = range500();
         if (range) {
           $("gLow").innerHTML = esc(usd.format(range.low)) +
-            '<span class="sub">am ' + esc(dateShortFmt.format(new Date(range.lowT))) + '</span>';
+            '<span class="sub">on ' + esc(dateShortFmt.format(new Date(range.lowT))) + '</span>';
           $("gHigh").innerHTML = esc(usd.format(range.high)) +
-            '<span class="sub">am ' + esc(dateShortFmt.format(new Date(range.highT))) + '</span>';
+            '<span class="sub">on ' + esc(dateShortFmt.format(new Date(range.highT))) + '</span>';
           var fromHigh = (price - range.high) / range.high * 100;
           var fh = $("gFromHigh");
           fh.innerHTML = esc(pctFmt.format(fromHigh)) + ' %' +
@@ -507,20 +507,20 @@
           var fngHtml = f
             ? '<div class="offset-fng">' +
                 '<div class="offset-fng-head">' +
-                  '<span class="label">Fear &amp; Greed damals</span>' +
+                  '<span class="label">Fear &amp; Greed back then</span>' +
                   '<span class="value num"><span style="color:' + fngColor(f.value) + '">' + f.value + '</span>' +
                   '<span class="cls">' + esc(fngLabel(f.value)) + '</span></span>' +
                 '</div>' +
                 '<div class="fng-bar-wrap">' + fngBarHtml(f.value, false) + '</div>' +
               '</div>'
-            : '<p class="offset-fng-none">Fear &amp; Greed damals: nicht verfügbar</p>';
+            : '<p class="offset-fng-none">Fear &amp; Greed back then: not available</p>';
           return '<button type="button" class="offset-card' + (selected ? " selected" : "") + '" data-days="' + o.days + '"' +
             ' aria-pressed="' + selected + '"' +
-            ' aria-label="Vor ' + o.days + ' Tagen, ' + esc(dateFmt.format(new Date(c.t))) + ': ' + esc(usd.format(c.close)) +
-              ', Veränderung ' + esc(pctFmt.format(pct)) + ' Prozent' +
-              (f ? ', Fear and Greed Index damals ' + f.value + ', ' + esc(fngLabel(f.value)) : "") + '">' +
+            ' aria-label="' + o.days + ' days ago, ' + esc(dateFmt.format(new Date(c.t))) + ': ' + esc(usd.format(c.close)) +
+              ', change ' + esc(pctFmt.format(pct)) + ' percent' +
+              (f ? ', Fear and Greed Index back then ' + f.value + ', ' + esc(fngLabel(f.value)) : "") + '">' +
             '<div class="offset-top">' +
-              '<div><span class="offset-days num">Vor ' + o.days + ' Tagen</span>' +
+              '<div><span class="offset-days num">' + o.days + ' days ago</span>' +
               '<span class="offset-date">' + esc(dateShortFmt.format(new Date(c.t))) + '</span></div>' +
               changePillHtml(pct, abs) +
             '</div>' +
@@ -529,7 +529,7 @@
               '<div class="bar then" style="width:' + Math.max(4, c.close / maxValue * 100) + '%"></div>' +
               '<div class="bar" style="width:' + Math.max(4, state.price / maxValue * 100) + '%;background:' + (up ? "var(--up)" : "var(--down)") + '"></div>' +
             '</div>' +
-            '<div class="bars-labels"><span>damals</span><span>heute ' + esc(usd0.format(state.price)) + '</span></div>' +
+            '<div class="bars-labels"><span>then</span><span>today ' + esc(usd0.format(state.price)) + '</span></div>' +
             fngHtml +
           '</button>';
         }).join("");
@@ -670,8 +670,8 @@
         var extremeMarks = "";
         if (range) {
           [
-            { t: range.highT, v: range.high, label: "Hoch ", color: "var(--up)", above: true },
-            { t: range.lowT, v: range.low, label: "Tief ", color: "var(--down)", above: false }
+            { t: range.highT, v: range.high, label: "High ", color: "var(--up)", above: true },
+            { t: range.lowT, v: range.low, label: "Low ", color: "var(--down)", above: false }
           ].forEach(function (e) {
             var idx = -1;
             for (var j = 0; j < pts.length; j++) if (pts[j].t === e.t) idx = j;
@@ -690,7 +690,7 @@
         }
 
         var svg =
-          '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="Bitcoin-Kursverlauf und Fear and Greed Index der letzten 500 Tage, mit Markierungen am Intraday-Hoch und -Tief">' +
+          '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="Bitcoin price chart and Fear and Greed Index over the last 500 days, with markers at the intraday high and low">' +
           grid +
           (fngLine ? '<path d="' + fngLine + '" fill="none" stroke="var(--fng)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>' : "") +
           '<path d="' + priceLine + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
@@ -703,8 +703,8 @@
 
         if (range) {
           $("extremes").innerHTML =
-            '<span>Intraday-Hoch: <span class="num">' + esc(usd.format(range.high)) + '</span> am ' + esc(dateShortFmt.format(new Date(range.highT))) + '</span>' +
-            '<span>Intraday-Tief: <span class="num">' + esc(usd.format(range.low)) + '</span> am ' + esc(dateShortFmt.format(new Date(range.lowT))) + '</span>';
+            '<span>Intraday high: <span class="num">' + esc(usd.format(range.high)) + '</span> on ' + esc(dateShortFmt.format(new Date(range.highT))) + '</span>' +
+            '<span>Intraday low: <span class="num">' + esc(usd.format(range.low)) + '</span> on ' + esc(dateShortFmt.format(new Date(range.lowT))) + '</span>';
         }
       }
 
@@ -724,10 +724,10 @@
         var isToday = p.t === utcMidnight(state.asOf);
         tip.innerHTML = '<div class="t-date">' + esc(dateFmt.format(new Date(p.t))) + '</div>' +
           '<div class="t-price num">' + esc(usd.format(p.close)) +
-          ' <span style="font-size:12px;font-weight:500;color:var(--dim)">' + (isToday ? "aktuell" : "Schlusskurs") + '</span></div>' +
+          ' <span style="font-size:12px;font-weight:500;color:var(--dim)">' + (isToday ? "current" : "Close") + '</span></div>' +
           (p.high != null && p.low != null
-            ? '<div class="t-range">Tageshoch <span class="num">' + esc(usd.format(p.high)) + '</span></div>' +
-              '<div class="t-range">Tagestief <span class="num">' + esc(usd.format(p.low)) + '</span></div>'
+            ? '<div class="t-range">Day high <span class="num">' + esc(usd.format(p.high)) + '</span></div>' +
+              '<div class="t-range">Day low <span class="num">' + esc(usd.format(p.low)) + '</span></div>'
             : "") +
           (p.fng !== null
             ? '<div class="t-fng num">Fear &amp; Greed: ' + p.fng + ' · ' + esc(fngLabel(p.fng)) + '</div>'
@@ -766,8 +766,8 @@
           return data;
         }, function (err) {
           if (timer) clearTimeout(timer);
-          if (err && err.name === "AbortError") throw new Error("Zeitüberschreitung");
-          throw new Error("nicht erreichbar");
+          if (err && err.name === "AbortError") throw new Error("timed out");
+          throw new Error("unreachable");
         });
       }
       // Cache-Buster, damit kein Zwischenspeicher einen alten Stand liefert.
@@ -781,7 +781,7 @@
         function attempt(i) {
           if (i >= sources.length) throw new Error(errors.join(" · "));
           return sources[i].fn().catch(function (err) {
-            errors.push(sources[i].name + ": " + (err && err.message ? err.message : "Fehler"));
+            errors.push(sources[i].name + ": " + (err && err.message ? err.message : "error"));
             return attempt(i + 1);
           });
         }
@@ -789,14 +789,14 @@
       }
 
       function checkPrice(price) {
-        if (!isFinite(price) || price <= 0) throw new Error("ungültiger Kurs");
+        if (!isFinite(price) || price <= 0) throw new Error("invalid price");
         return price;
       }
       function checkCandles(candles) {
         var ok = candles.filter(function (c) {
           return isFinite(c.t) && isFinite(c.close) && isFinite(c.high) && isFinite(c.low) && c.close > 0;
         });
-        if (ok.length < 500) throw new Error("zu wenige Daten");
+        if (ok.length < 500) throw new Error("too little data");
         return ok;
       }
 
@@ -808,10 +808,10 @@
       }
       function krakenPair(payload) {
         if (!payload || (payload.error && payload.error.length) || !payload.result) {
-          throw new Error("Kraken-Fehler");
+          throw new Error("Kraken error");
         }
         var keys = Object.keys(payload.result).filter(function (k) { return k !== "last"; });
-        if (!keys.length) throw new Error("Kraken-Fehler");
+        if (!keys.length) throw new Error("Kraken error");
         return payload.result[keys[0]];
       }
       function priceKraken() {
@@ -902,7 +902,7 @@
 
       function refreshFng() {
         return fetchJSON(bust(FNG_API)).then(function (res) {
-          if (!res || !res.data || res.data.length < 100) throw new Error("Zu wenige Indexdaten");
+          if (!res || !res.data || res.data.length < 100) throw new Error("Too little index data");
           state.fng = res.data.map(function (d) {
             return { t: Number(d.timestamp) * 1000, value: Number(d.value) };
           }).sort(function (a, b) { return a.t - b.t; });
@@ -916,22 +916,22 @@
         if (labelTimer) clearTimeout(labelTimer);
         if (revertMs) {
           labelTimer = setTimeout(function () {
-            $("refreshLabel").textContent = state.failed ? "Erneut versuchen" : "Aktualisieren";
+            $("refreshLabel").textContent = state.failed ? "Try again" : "Refresh";
           }, revertMs);
         }
       }
       function updateNextText() {
-        $("nextText").textContent = state.loading ? " · wird aktualisiert …"
-          : " · nächste Aktualisierung in " + secondsUntil(state.nextPriceAt) + " s";
+        $("nextText").textContent = state.loading ? " · updating …"
+          : " · next update in " + secondsUntil(state.nextPriceAt) + " s";
         if (state.failed && !state.loading) renderStaleCountdown();
       }
       function renderStaleCountdown() {
         var stale = $("staleBox");
         if (!stale.classList.contains("show")) return;
-        stale.textContent = "Live-Aktualisierung fehlgeschlagen" +
+        stale.textContent = "Live update failed" +
           (state.lastError ? " (" + state.lastError + ")" : "") +
-          ". Gezeigt wird der letzte bekannte Stand von " + timeFmt.format(state.asOf) +
-          " Uhr. Nächster Versuch in " + secondsUntil(state.nextPriceAt) + " s.";
+          ". Showing the last known price from " + timeFmt.format(state.asOf) +
+          ". Next attempt in " + secondsUntil(state.nextPriceAt) + " s.";
       }
 
       var flashTimer = null;
@@ -986,7 +986,7 @@
         var btn = $("refreshBtn");
         btn.disabled = true;
         btn.classList.add("loading");
-        setRefreshLabel("Aktualisieren …");
+        setRefreshLabel("Refreshing …");
         updateNextText();
 
         var work = full
@@ -997,15 +997,15 @@
           var now = Date.now();
           state.nextPriceAt = now + PRICE_SECONDS * 1000;
           if (full) state.nextFullAt = now + FULL_SECONDS * 1000;
-          setRefreshLabel("Aktualisiert ✓", 2000);
+          setRefreshLabel("Updated ✓", 2000);
         }, function (err) {
           var now = Date.now();
           state.failed = true;
-          state.lastError = err && err.message ? err.message : "unbekannter Fehler";
+          state.lastError = err && err.message ? err.message : "unknown error";
           state.nextPriceAt = now + RETRY_SECONDS * 1000;
           if (full) state.nextFullAt = now + RETRY_SECONDS * 1000;
           render();
-          setRefreshLabel("Erneut versuchen");
+          setRefreshLabel("Try again");
         }).then(function () {
           state.loading = false;
           btn.disabled = false;
